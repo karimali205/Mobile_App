@@ -1609,14 +1609,7 @@ function changeAdhkarFontSize(delta) {
   $$('#adhkarItemsContainer .font-amiri').forEach(el => el.style.fontSize = adhkarFontSize + 'px');
 }
 
-function toggleAdhkarSound() {
-  adhkarSoundEnabled = !adhkarSoundEnabled;
-  sv('adhkar_sound', adhkarSoundEnabled);
-  const btn = $('#adhkarSoundToggleBtn');
-  if (btn) {
-    btn.innerHTML = `<i class="fa-solid ${adhkarSoundEnabled ? 'fa-volume-high' : 'fa-volume-xmark'} ml-1"></i> ${adhkarSoundEnabled ? 'الصوت: مفعل' : 'صامت'}`;
-  }
-}
+function toggleAdhkarSound() {}
 
 function decrementDhikrCounter(idx) {
   if (currentCategoryCounters[idx] <= 0) return;
@@ -1767,7 +1760,7 @@ function openTasbeehView() {
       </div>
 
       <!-- لوحة التسبيح التفاعلية المتطورة -->
-      <div class="card p-6 sm:p-8 text-center relative overflow-hidden flex flex-col items-center">
+      <div class="card p-5 sm:p-7 text-center relative overflow-hidden flex flex-col items-center justify-between min-h-[calc(100dvh-13.5rem)] shadow-sm">
         <!-- الذكر المختار بخط كبير -->
         <div class="font-amiri text-2xl sm:text-3xl font-extrabold mb-4 select-none" style="color:var(--accent)">
           «${tasbeehCurrentDhikr}»
@@ -1814,16 +1807,11 @@ function openTasbeehView() {
           </div>
         </div>
 
-        <!-- أدوات التحكم السفلية (صوت، اهتزاز، تصفير) -->
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <button onclick="toggleTasbeehSound()" id="tasbeehSoundBtn" class="pill text-xs py-1.5 px-3">
-            <i class="fa-solid ${tasbeehSoundEnabled ? 'fa-volume-high' : 'fa-volume-xmark'} ml-1"></i> ${tasbeehSoundEnabled ? 'الصوت: مفعل' : 'صامت'}
-          </button>
-          <button onclick="toggleTasbeehVibrate()" id="tasbeehVibrateBtn" class="pill text-xs py-1.5 px-3">
-            <i class="fa-solid ${tasbeehVibrateEnabled ? 'fa-mobile-screen' : 'fa-mobile-screen-button text-slate-400'} ml-1"></i> ${tasbeehVibrateEnabled ? 'الاهتزاز: مفعل' : 'الاهتزاز: معطل'}
-          </button>
-          <button onclick="resetTasbeehCounter()" class="pill text-xs py-1.5 px-3 hover:border-rose-500 font-bold">
-            <i class="fa-solid fa-rotate-right ml-1"></i> تصفير الدورة
+        <!-- زر تصفير الدورة فقط بدون أي مربعات مشوشة ليكون التصميم نظيفاً وبملء الصفحة -->
+        <div class="mt-6 w-full flex justify-center">
+          <button onclick="resetTasbeehCounter()" class="pill text-xs py-2 px-6 border-rose-400 text-rose-600 dark:text-rose-400 font-bold hover:bg-rose-500/10 transition shadow-xs flex items-center gap-1.5" title="إعادة تصفير عداد الدورة الحالية">
+            <i class="fa-solid fa-rotate-right ml-1"></i>
+            <span>تصفير الدورة</span>
           </button>
         </div>
       </div>
@@ -1845,19 +1833,9 @@ function setTasbeehTarget(t) {
   openTasbeehView();
 }
 
-function toggleTasbeehSound() {
-  tasbeehSoundEnabled = !tasbeehSoundEnabled;
-  sv('tasbeeh_sound', tasbeehSoundEnabled);
-  const btn = $('#tasbeehSoundBtn');
-  if (btn) btn.innerHTML = `<i class="fa-solid ${tasbeehSoundEnabled ? 'fa-volume-high' : 'fa-volume-xmark'} ml-1"></i> ${tasbeehSoundEnabled ? 'الصوت: مفعل' : 'صامت'}`;
-}
+function toggleTasbeehSound() {}
 
-function toggleTasbeehVibrate() {
-  tasbeehVibrateEnabled = !tasbeehVibrateEnabled;
-  sv('tasbeeh_vibrate', tasbeehVibrateEnabled);
-  const btn = $('#tasbeehVibrateBtn');
-  if (btn) btn.innerHTML = `<i class="fa-solid ${tasbeehVibrateEnabled ? 'fa-mobile-screen' : 'fa-mobile-screen-button text-slate-400'} ml-1"></i> ${tasbeehVibrateEnabled ? 'الاهتزاز: مفعل' : 'الاهتزاز: معطل'}`;
-}
+function toggleTasbeehVibrate() {}
 
 function onTasbeehClick() {
   tasbeehCount++;
@@ -6235,7 +6213,7 @@ function triggerPWAInstall() {
 // تسجيل الـ Service Worker مع دعم التحديث التلقائي الفوري (Network-First)
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=19').then((reg) => {
+    navigator.serviceWorker.register('./sw.js?v=20').then((reg) => {
       // إجبار فحص التحديث فورياً عند كل فتح للتطبيق
       reg.update();
 
